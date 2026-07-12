@@ -57,7 +57,7 @@ commands.
 
 - `LOG_LEVEL` defaults to `INFO`; `.env` sets it to `DEBUG` for verbose console output.
 - `LOG_FILE` defaults to `app.log` and specifies the log-file path.
-- `SECOND_BRAIN_DIR` defaults to `~/second_brain` and specifies where notes are stored. Relative paths and paths beginning with `~` are supported.
+- `SECOND_BRAIN_DIR` defaults to `~/second_brain` when unset and specifies where notes are stored. Relative paths and paths beginning with `~` are supported. If set, the value must contain a directory path; empty and whitespace-only values are rejected.
 
 `uv run --env-file .env` loads the development environment explicitly; it is not loaded automatically.
 

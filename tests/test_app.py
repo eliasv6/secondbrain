@@ -4,6 +4,7 @@ from datetime import datetime
 from pathlib import Path
 from unittest.mock import call
 
+import pytest
 from click.testing import CliRunner
 from loguru import logger
 
@@ -42,6 +43,28 @@ def test_new_uses_default_directory(tmp_path, monkeypatch):
     notes = list((tmp_path / "second_brain").glob("*.md"))
     assert len(notes) == 1
     assert notes[0].read_text(encoding="utf-8") == "default location"
+
+
+@pytest.mark.parametrize("configured", ["", "   \t"])
+def test_new_rejects_an_empty_configured_directory(configured, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("SECOND_BRAIN_DIR", configured)
+
+    result = CliRunner().invoke(main, ["new", "must not be written"])
+
+    assert result.exit_code != 0
+    assert result.output == ("Error: SECOND_BRAIN_DIR must contain a directory path.\n")
+    assert list(tmp_path.glob("*.md")) == []
+
+
+@pytest.mark.parametrize("command", [["list"], ["show", "1"]])
+def test_read_commands_reject_an_empty_configured_directory(command, monkeypatch):
+    monkeypatch.setenv("SECOND_BRAIN_DIR", "")
+
+    result = CliRunner().invoke(main, command)
+
+    assert result.exit_code != 0
+    assert result.output == ("Error: SECOND_BRAIN_DIR must contain a directory path.\n")
 
 
 def test_new_honors_configured_directory_and_expands_tilde(tmp_path, monkeypatch):

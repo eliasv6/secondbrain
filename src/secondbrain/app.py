@@ -69,6 +69,8 @@ def _note_directory():
     configured = os.environ.get("SECOND_BRAIN_DIR")
     if configured is None:
         return Path.home() / "second_brain"
+    if not configured.strip():
+        raise click.ClickException("SECOND_BRAIN_DIR must contain a directory path.")
     if configured == "~":
         return Path.home()
     if configured.startswith("~/"):
