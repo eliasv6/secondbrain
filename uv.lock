@@ -633,6 +633,7 @@ name = "secondbrain"
 version = "0.0.1"
 source = { editable = "." }
 dependencies = [
+    { name = "click" },
     { name = "loguru" },
 ]
 
@@ -648,7 +649,10 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "loguru", specifier = ">=0.7" }]
+requires-dist = [
+    { name = "click" },
+    { name = "loguru" },
+]
 
 [package.metadata.requires-dev]
 dev = [
