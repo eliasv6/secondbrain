@@ -4,13 +4,11 @@ build-backend = "uv_build"
 
 [project]
 name = "secondbrain"
-version = "0.0.01"
+version = "0.0.1"
 description = "A Python application."
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = [
-    "loguru>=0.7",
-]
+dependencies = ["click", "loguru"]
 
 [project.scripts]
 secondbrain = "secondbrain.app:main"

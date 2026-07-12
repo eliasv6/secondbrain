@@ -4,7 +4,9 @@ Welcome to the **secondbrain** documentation.
 
 ## Overview
 
-secondbrain is a Python application.
+secondbrain is a command-line application for quickly capturing text as
+timestamped Markdown notes. It avoids overwriting existing notes and creates the
+configured storage directory when needed.
 
 ## Quick Links
 
